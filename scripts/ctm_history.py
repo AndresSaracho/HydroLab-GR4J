@@ -19,7 +19,7 @@ def run(s):
     rows={};errors=[]
     for y in range(1996,2026):
         try:
-            raw=serialize_object(client.service.DatosHidrometeorologicos(idEstacion=int(s['id']),fechaDesde=f'{y}-01-01 00:00:00',fechaHasta=f'{y}-12-31 23:59:59'))
+            raw=serialize_object(client.service.DatosHidrometeorologicos(idEstacion=s['id'],fechaDesde=f'{y}-01-01 00:00:00',fechaHasta=f'{y}-12-31 23:59:59'))
             for r in walk(raw):
                 d=str(r['Fecha']);p=r['P']
                 try: p=float(str(p).replace(',','.')); assert p>=0
