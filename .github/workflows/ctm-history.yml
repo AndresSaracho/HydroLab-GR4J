@@ -1,0 +1,26 @@
+name: CTM historical observations
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ctm-history.yml'
+      - 'scripts/ctm_history.py'
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install zeep requests
+      - run: python scripts/ctm_history.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add observations/ctm
+          git diff --cached --quiet || git commit -m "CTM historical observations"
+          git pull --rebase
+          git push
