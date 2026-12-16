@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: hydrolab-gr4j
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --timeout 180 --bind 0.0.0.0:$PORT server:app
+    healthCheckPath: /
